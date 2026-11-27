@@ -15,7 +15,7 @@ log() { printf '[setup] %s\n' "$*"; }
 die() { printf '[setup] ERROR: %s\n' "$*" >&2; exit 1; }
 
 [ "$(id -u)" -eq 0 ] || die "run as root: sudo ./setup.sh"
-command -v go >/dev/null 2>&1 || die "Go toolchain not found in root PATH"
+command -v go >/dev/null 2>&1 || die "Go not found. Install Go 1.22+ (README has an Ubuntu one-liner) and rerun."
 command -v systemctl >/dev/null 2>&1 || die "systemd is required"
 command -v useradd >/dev/null 2>&1 || die "useradd is required"
 

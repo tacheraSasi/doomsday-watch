@@ -23,6 +23,23 @@ Linux, the only OS that does not need an apology:
 sudo ./setup.sh
 ```
 
+No Go? Ubuntu, one paste (installs the latest Go into `/usr/local`, so `sudo`
+can see it):
+
+```bash
+cd /tmp
+VER=$(curl -fsSL 'https://go.dev/VERSION?m=text' | head -n1)
+ARCH=$(dpkg --print-architecture)
+curl -fsSLO "https://go.dev/dl/${VER}.linux-${ARCH}.tar.gz"
+sudo rm -rf /usr/local/go
+sudo tar -C /usr/local -xzf "${VER}.linux-${ARCH}.tar.gz"
+sudo ln -sf /usr/local/go/bin/go /usr/local/bin/go
+go version
+```
+
+Then run `sudo ./setup.sh` again. The apt package on older Ubuntu is too old
+for this project, so use the tarball above.
+
 It builds the binary, installs it, creates a service user, wires up systemd and
 restarts the watcher. Run it again after a pull; it will not duplicate anything.
 
