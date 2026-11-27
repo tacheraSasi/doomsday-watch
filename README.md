@@ -40,6 +40,14 @@ go version
 Then run `sudo ./setup.sh` again. The apt package on older Ubuntu is too old
 for this project, so use the tarball above.
 
+GitHub blocked on the server? Build on your laptop and copy the binary over:
+
+```bash
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o doomsday-watch-linux .
+scp doomsday-watch-linux setup.sh root@YOUR_SERVER:/root/
+ssh root@YOUR_SERVER 'cd /root && sudo ./setup.sh --prebuilt ./doomsday-watch-linux'
+```
+
 It builds the binary, installs it, creates a service user, wires up systemd and
 restarts the watcher. Run it again after a pull; it will not duplicate anything.
 
