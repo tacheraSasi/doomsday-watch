@@ -14,18 +14,42 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 log() { printf '[setup] %s\n' "$*"; }
 die() { printf '[setup] ERROR: %s\n' "$*" >&2; exit 1; }
 
+PREBUILT=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --prebuilt)
+      [ $# -ge 2 ] || die "--prebuilt needs a path"
+      PREBUILT="$2"
+      shift 2
+      ;;
+    -h|--help)
+      echo "Usage: sudo ./setup.sh [--prebuilt PATH]"
+      exit 0
+      ;;
+    *)
+      die "unknown argument: $1 (try --help)"
+      ;;
+  esac
+done
+
 [ "$(id -u)" -eq 0 ] || die "run as root: sudo ./setup.sh"
-command -v go >/dev/null 2>&1 || die "Go not found. Install Go 1.22+ (README has an Ubuntu one-liner) and rerun."
 command -v systemctl >/dev/null 2>&1 || die "systemd is required"
 command -v useradd >/dev/null 2>&1 || die "useradd is required"
 
-log "building ${APP_NAME}"
 build_dir="$(mktemp -d)"
 unit_tmp="$(mktemp)"
 trap 'rm -rf "$build_dir" "$unit_tmp"' EXIT
 
-cd "$SCRIPT_DIR"
-CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$build_dir/$APP_NAME" .
+if [ -n "$PREBUILT" ]; then
+  [ -f "$PREBUILT" ] || die "prebuilt binary not found: $PREBUILT"
+  log "using prebuilt binary ${PREBUILT}"
+  install -m 0755 "$PREBUILT" "$build_dir/$APP_NAME"
+else
+  command -v go >/dev/null 2>&1 || die "Go not found. Install Go 1.22+ (README has an Ubuntu one-liner) or pass --prebuilt PATH."
+  log "building ${APP_NAME}"
+  cd "$SCRIPT_DIR"
+  CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$build_dir/$APP_NAME" .
+fi
 
 log "installing binary to ${INSTALL_BIN}"
 install -m 0755 "$build_dir/$APP_NAME" "$INSTALL_BIN"
