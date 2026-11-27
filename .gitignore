@@ -1,0 +1,6 @@
+state.json
+state.json.tmp
+.env
+avengers-doomsday-watch
+*.log
+doomsday-watch
