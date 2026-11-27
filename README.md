@@ -6,8 +6,10 @@ subtlety is dead.
 
 ## Get the alerts
 
-1. Install the ntfy app: https://ntfy.sh/app
-2. Subscribe to the topic `doom-is-cooking-6f4b7326`, or open
+1. Install the ntfy app:
+   - Android: [Google Play](https://play.google.com/store/apps/details?id=io.heckel.ntfy) or [F-Droid](https://f-droid.org/en/packages/io.heckel.ntfy/)
+   - iOS: [App Store](https://apps.apple.com/us/app/ntfy/id1625396347) (yes, it exists; try not to faint)
+2. Subscribe to the topic `doom-is-cooking-6f4b7326` in the app, or open
    https://ntfy.sh/doom-is-cooking-6f4b7326 and hit Subscribe.
 
 No account. No config file. No "set up an environment variable" nonsense. The
